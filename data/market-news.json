@@ -1,13 +1,20 @@
 {
-  "generated_at": "2026-12-03T12:56:16.107577Z",
+  "generated_at": "2026-12-04T08:15:42.647024Z",
   "editorial_standard": "Institutional, regulatory, infrastructure and security relevance; direct digital-asset relevance required; promotional and low-authority sources excluded.",
   "items": [
     {
+      "source": "CNBC",
+      "date": "Dec 03",
+      "title": "Bitcoin drops 12% as quantum security worries grow - CNBC",
+      "summary": "Selected reporting relevant to institutional digital assets, market structure, regulation, tokenization, payments, infrastructure or security.",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPbDN1a2pLRnBWaTRtOFlabEg3ZlFZdEVwT21tcGk5ajZSX1lVbjdpaG0tOFBrbjlNWHRaR2w4SkhXMmZkNDVxWEVXUDQtWm9Lb3RaMUYtREk5Z0lHUTFiV3h4akFkODFPQ2k5cTBaRXZxdGpTSlhwQlJHM0FMdTIzaUlQenjSAYoBQVVfeXFMTTR0Nm5HYkZxc0dlNHNTRWV4Y0I3UkNnbkNaS2lod2pXZGQzWWFpVkdnX0FZMy15RklZZTdpUWxOMk5XSFBsbkRGdk1IS0RjTkhzeTVaSHFoSFg2U2FCWmhaZ3owZjZweVk3MXFFY3YyZlhKMmlTdWZuY3ktODg5aFg3Y2Y1WU41bF93?oc=5"
+    },
+    {
       "source": "CoinDesk",
       "date": "Dec 03",
-      "title": "Bitcoin (BTC) under pressure as U.S. issues AI cryptography warning. A deep dive - CoinDesk",
+      "title": "Sequoia backs new crypto trading tech platform Twilight - CoinDesk",
       "summary": "Selected reporting relevant to institutional digital assets, market structure, regulation, tokenization, payments, infrastructure or security.",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcjFLYWVIWVQ0RkliMFdMaDhXcExWN0tjU3FvUV9UNWptMVRkQS0yRGlDRjNyQk10VUpXRUdwdThHSnpLdU1jdUY0TmdsNnZDTUVxa3p0dEJOR2I3ZDc0eDFXX29mck0xYnRBRDZLT25CLVJmMEd5NjcwV2w4UEgzWDVFYl9EYWZhazVqNW1ySEtXenJDampzWUdnUkFuOGNhRjRaU3FCRWxFMEt1S1pUMzhNcnFyTzhq?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOcnI5SkxpX0x2YWFHZGVKT2h1TG5ITWtqaDVHcnY5endSeExpVUNhSzZfS2Z3dmgxM1lSMmhicWtoeFFXb2I3QUxsQ3ktSHhxYjdFNHVOMExWQURmdjhzekpxbXp1UWoyQUQ2d09NYkFlNEdqaTVJVTYwQURRUkdFbEMtWk5Nc0NiWHNIOFdheHluRE1vVTZvOUl6UQ?oc=5"
     },
     {
       "source": "The Block",
@@ -36,13 +43,6 @@
       "title": "Tokenisation & Financial Infrastructure",
       "summary": "Research and initiatives covering tokenisation, payments and next-generation financial-market infrastructure.",
       "url": "https://www.bis.org/about/innovation-hub/overview.htm"
-    },
-    {
-      "source": "CISA",
-      "date": "SECURITY",
-      "title": "Cybersecurity Advisories",
-      "summary": "Current U.S. cybersecurity advisories and defensive guidance relevant to technology and digital infrastructure.",
-      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories"
     }
   ]
 }

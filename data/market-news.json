@@ -1,14 +1,7 @@
 {
-  "generated_at": "2026-12-04T17:03:54.023884Z",
+  "generated_at": "2026-12-04T23:48:30.862528Z",
   "editorial_standard": "Institutional, regulatory, infrastructure and security relevance; direct digital-asset relevance required; promotional and low-authority sources excluded.",
   "items": [
-    {
-      "source": "CNBC",
-      "date": "Dec 03",
-      "title": "Bitcoin drops 12% as quantum security worries grow - CNBC",
-      "summary": "Selected reporting relevant to institutional digital assets, market structure, regulation, tokenization, payments, infrastructure or security.",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPbDN1a2pLRnBWaTRtOFlabEg3ZlFZdEVwT21tcGk5ajZSX1lVbjdpaG0tOFBrbjlNWHRaR2w4SkhXMmZkNDVxWEVXUDQtWm9Lb3RaMUYtREk5Z0lHUTFiV3h4akFkODFPQ2k5cTBaRXZxdGpTSlhwQlJHM0FMdTIzaUlQenjSAYoBQVVfeXFMTTR0Nm5HYkZxc0dlNHNTRWV4Y0I3UkNnbkNaS2lod2pXZGQzWWFpVkdnX0FZMy15RklZZTdpUWxOMk5XSFBsbkRGdk1IS0RjTkhzeTVaSHFoSFg2U2FCWmhaZ3owZjZweVk3MXFFY3YyZlhKMmlTdWZuY3ktODg5aFg3Y2Y1WU41bF93?oc=5"
-    },
     {
       "source": "U.S. SEC",
       "date": "POLICY",
@@ -43,6 +36,13 @@
       "title": "Payments, Banking & Financial Innovation",
       "summary": "Public Federal Reserve information relevant to payments, banking infrastructure, financial innovation and digital assets.",
       "url": "https://www.federalreserve.gov/newsevents.htm"
+    },
+    {
+      "source": "U.S. Treasury",
+      "date": "POLICY",
+      "title": "Digital Finance & Financial-System Policy",
+      "summary": "Public U.S. Treasury information relevant to financial markets, payments, sanctions, digital finance and policy.",
+      "url": "https://home.treasury.gov/news/press-releases"
     }
   ]
 }

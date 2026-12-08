@@ -1,7 +1,14 @@
 {
-  "generated_at": "2026-12-07T23:44:06.856614Z",
+  "generated_at": "2026-12-08T08:38:11.214064Z",
   "editorial_standard": "Institutional, regulatory, infrastructure and security relevance; direct digital-asset relevance required; promotional and low-authority sources excluded.",
   "items": [
+    {
+      "source": "Business & Financial Times",
+      "date": "Dec 05",
+      "title": "Blockchain & Crypto Conference Ghana 2026 to bring industry and institutions together as digital asset adoption accelerates - Business & Financial Times",
+      "summary": "Selected reporting relevant to institutional digital assets, market structure, regulation, tokenization, payments, infrastructure or security.",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQT3hreEZScFZ6V0paX0JJMWRPY3hUWkk5cGVWYlR3TXBoRXpmdXVpd25sdzFBU0hVQVI3Y1Fha1pabDNvX0U5MXFMcUZQRzVkSGJYWUZ5QUZjTXl2UHJPRE5pRVJIY25JenkxcXZiaWd1N0xEeFM2bG9jSEUzRG1HXzZEY0R6aXJOZ3Jrd2RQYkpfdHhGRTdfX1FIMzhFaXVWdzBYbHJDa2wyZ3czbDR0ckdRWGhmM2dWSG1LUWp3bGJBWFdpSm9PMVhBbjJLTXVQSS1ySkgxbzZmRzRIUld5Wl9uYlZ4SHFTU2c?oc=5"
+    },
     {
       "source": "U.S. SEC",
       "date": "POLICY",
@@ -36,13 +43,6 @@
       "title": "Payments, Banking & Financial Innovation",
       "summary": "Public Federal Reserve information relevant to payments, banking infrastructure, financial innovation and digital assets.",
       "url": "https://www.federalreserve.gov/newsevents.htm"
-    },
-    {
-      "source": "U.S. Treasury",
-      "date": "POLICY",
-      "title": "Digital Finance & Financial-System Policy",
-      "summary": "Public U.S. Treasury information relevant to financial markets, payments, sanctions, digital finance and policy.",
-      "url": "https://home.treasury.gov/news/press-releases"
     }
   ]
 }

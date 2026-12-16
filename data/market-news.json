@@ -1,7 +1,21 @@
 {
-  "generated_at": "2026-12-16T07:29:35.456626Z",
+  "generated_at": "2026-12-16T18:16:37.680547Z",
   "editorial_standard": "Institutional, regulatory, infrastructure and security relevance; direct digital-asset relevance required; promotional and low-authority sources excluded.",
   "items": [
+    {
+      "source": "CoinDesk",
+      "date": "Dec 14",
+      "title": "Regulation Alone Won’t Unlock Institutional Capital in the UAE’s Digital Asset Market, CertiK Says - CoinDesk",
+      "summary": "Selected reporting relevant to institutional digital assets, market structure, regulation, tokenization, payments, infrastructure or security.",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNR0l0U2szc1doNTBEUTNlb19SUUVzSExkNlNualIzYk1pLV9YbjczWHNCaEdJMk5fRlJJVkk5bjNsMDktbnh3WTdMZkZsOFdmVTYtUW56Um02T1dKQmRVOFJkOUlhRHNZTUxpbDNpbm8zOEFfTGstT1FSdWNyVFZrYV9CNU1WSlctTFpDRTA3ZWY1UFRQTjlYSllxZW1RRmlla1A3b0psaVFTY3ZwQ1RMd2FfWHdHVWM0dzA1LXdVRG9tTGVZWUcyRkpkQ3E4clRkTXFoV29NaUZ4SmR3WldIbg?oc=5"
+    },
+    {
+      "source": "Fortune",
+      "date": "Dec 16",
+      "title": "Binance, 3iQ and Ethereum Institutional add momentum to Abu Dhabi’s digital finance ambitions - Fortune",
+      "summary": "Selected reporting relevant to institutional digital assets, market structure, regulation, tokenization, payments, infrastructure or security.",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQczl5UU44ZWwtMHRQNjUxQXRfN29sQno5VGlnSEZubjIzbWZFVjd5bVp4MnNZWlZSMzhJeUFPaFdXOVRhd1NUQmZfVVZRQzJKODcxVWxMY0NEV0Vva2pieHBRcVlKVUZfMVJXXzZRNnlLNThVRXZxajZXbjFKWjYzUzhfb3pnR0EwM3BpZHZ1elVBUEFRSDBHTlhIRk9Iem9MYnNYUUZlUEZQZEJBUnAwZGgwcUQycGtuQmkxZW1WSEY?oc=5"
+    },
     {
       "source": "U.S. SEC",
       "date": "POLICY",
@@ -29,20 +43,6 @@
       "title": "Cybersecurity Advisories",
       "summary": "Current U.S. cybersecurity advisories and defensive guidance relevant to technology and digital infrastructure.",
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories"
-    },
-    {
-      "source": "Federal Reserve",
-      "date": "POLICY",
-      "title": "Payments, Banking & Financial Innovation",
-      "summary": "Public Federal Reserve information relevant to payments, banking infrastructure, financial innovation and digital assets.",
-      "url": "https://www.federalreserve.gov/newsevents.htm"
-    },
-    {
-      "source": "U.S. Treasury",
-      "date": "POLICY",
-      "title": "Digital Finance & Financial-System Policy",
-      "summary": "Public U.S. Treasury information relevant to financial markets, payments, sanctions, digital finance and policy.",
-      "url": "https://home.treasury.gov/news/press-releases"
     }
   ]
 }

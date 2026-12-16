@@ -1,21 +1,7 @@
 {
-  "generated_at": "2026-12-15T15:46:25.291134Z",
+  "generated_at": "2026-12-16T07:29:35.456626Z",
   "editorial_standard": "Institutional, regulatory, infrastructure and security relevance; direct digital-asset relevance required; promotional and low-authority sources excluded.",
   "items": [
-    {
-      "source": "CoinDesk",
-      "date": "Dec 14",
-      "title": "Regulation Alone Won’t Unlock Institutional Capital in the UAE’s Digital Asset Market, CertiK Says - CoinDesk",
-      "summary": "Selected reporting relevant to institutional digital assets, market structure, regulation, tokenization, payments, infrastructure or security.",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNR0l0U2szc1doNTBEUTNlb19SUUVzSExkNlNualIzYk1pLV9YbjczWHNCaEdJMk5fRlJJVkk5bjNsMDktbnh3WTdMZkZsOFdmVTYtUW56Um02T1dKQmRVOFJkOUlhRHNZTUxpbDNpbm8zOEFfTGstT1FSdWNyVFZrYV9CNU1WSlctTFpDRTA3ZWY1UFRQTjlYSllxZW1RRmlla1A3b0psaVFTY3ZwQ1RMd2FfWHdHVWM0dzA1LXdVRG9tTGVZWUcyRkpkQ3E4clRkTXFoV29NaUZ4SmR3WldIbg?oc=5"
-    },
-    {
-      "source": "CoinDesk",
-      "date": "Dec 11",
-      "title": "Onchain perps are bound for a 2027 boom — via Wall Street’s rails, and with liquidity risks included - CoinDesk",
-      "summary": "Selected reporting relevant to institutional digital assets, market structure, regulation, tokenization, payments, infrastructure or security.",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPU21mdjZvamFQMktYay1NTFo2MTdIUHd0WHlsM1Bid1NfWUxmRXF2Vk9BbWdwWk1uRGJZZ2dVS081d3FMVmU3cE1sVTd5T3hKX2dibXUxS2FPOGVFWXF3YlByZ01YN2xoU1FMWHhHQTJGWUplU3MzWFhzRjc4b3RLUWZjQnNIbWdyY2lHRFdmZWZrdk5rTzZidHFCS0J0cFZiZmI0VXF5VEVNNXJVMkR4VUhWMzBzSVlpeGk3UEc5YjBiX01YNFhCX3I1cmpKRzBGZUg5Y2F0bkt6QQ?oc=5"
-    },
     {
       "source": "U.S. SEC",
       "date": "POLICY",
@@ -43,6 +29,20 @@
       "title": "Cybersecurity Advisories",
       "summary": "Current U.S. cybersecurity advisories and defensive guidance relevant to technology and digital infrastructure.",
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories"
+    },
+    {
+      "source": "Federal Reserve",
+      "date": "POLICY",
+      "title": "Payments, Banking & Financial Innovation",
+      "summary": "Public Federal Reserve information relevant to payments, banking infrastructure, financial innovation and digital assets.",
+      "url": "https://www.federalreserve.gov/newsevents.htm"
+    },
+    {
+      "source": "U.S. Treasury",
+      "date": "POLICY",
+      "title": "Digital Finance & Financial-System Policy",
+      "summary": "Public U.S. Treasury information relevant to financial markets, payments, sanctions, digital finance and policy.",
+      "url": "https://home.treasury.gov/news/press-releases"
     }
   ]
 }

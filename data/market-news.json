@@ -1,7 +1,14 @@
 {
-  "generated_at": "2026-12-21T16:58:22.795573Z",
+  "generated_at": "2026-12-21T23:30:06.379133Z",
   "editorial_standard": "Institutional, regulatory, infrastructure and security relevance; direct digital-asset relevance required; promotional and low-authority sources excluded.",
   "items": [
+    {
+      "source": "Fortune",
+      "date": "Dec 16",
+      "title": "Binance, 3iQ and Ethereum Institutional add momentum to Abu Dhabi’s digital finance ambitions - Fortune",
+      "summary": "Selected reporting relevant to institutional digital assets, market structure, regulation, tokenization, payments, infrastructure or security.",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQczl5UU44ZWwtMHRQNjUxQXRfN29sQno5VGlnSEZubjIzbWZFVjd5bVp4MnNZWlZSMzhJeUFPaFdXOVRhd1NUQmZfVVZRQzJKODcxVWxMY0NEV0Vva2pieHBRcVlKVUZfMVJXXzZRNnlLNThVRXZxajZXbjFKWjYzUzhfb3pnR0EwM3BpZHZ1elVBUEFRSDBHTlhIRk9Iem9MYnNYUUZlUEZQZEJBUnAwZGgwcUQycGtuQmkxZW1WSEY?oc=5"
+    },
     {
       "source": "U.S. SEC",
       "date": "POLICY",
@@ -36,13 +43,6 @@
       "title": "Payments, Banking & Financial Innovation",
       "summary": "Public Federal Reserve information relevant to payments, banking infrastructure, financial innovation and digital assets.",
       "url": "https://www.federalreserve.gov/newsevents.htm"
-    },
-    {
-      "source": "U.S. Treasury",
-      "date": "POLICY",
-      "title": "Digital Finance & Financial-System Policy",
-      "summary": "Public U.S. Treasury information relevant to financial markets, payments, sanctions, digital finance and policy.",
-      "url": "https://home.treasury.gov/news/press-releases"
     }
   ]
 }

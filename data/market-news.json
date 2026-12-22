@@ -1,7 +1,14 @@
 {
-  "generated_at": "2026-12-22T11:23:36.378947Z",
+  "generated_at": "2026-12-22T18:11:10.933499Z",
   "editorial_standard": "Institutional, regulatory, infrastructure and security relevance; direct digital-asset relevance required; promotional and low-authority sources excluded.",
   "items": [
+    {
+      "source": "CoinDesk",
+      "date": "Dec 22",
+      "title": "State of the Blockchain 2026 - CoinDesk",
+      "summary": "Selected reporting relevant to institutional digital assets, market structure, regulation, tokenization, payments, infrastructure or security.",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB5U3BPMS03aGxMYTVQc21WbVhrV3I4UVVOblhRaDUzQjJob3pjQ1V4b2ljV1B4SC0wUjJma0hjYTBzc2Q3dHpjM2p1c1g4dDFyWVc5NTRIWk1kNWd0ZnlNNUZjSWdqVlE5ckFLZkJQYw?oc=5"
+    },
     {
       "source": "Fortune",
       "date": "Dec 16",
@@ -36,13 +43,6 @@
       "title": "Cybersecurity Advisories",
       "summary": "Current U.S. cybersecurity advisories and defensive guidance relevant to technology and digital infrastructure.",
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories"
-    },
-    {
-      "source": "Federal Reserve",
-      "date": "POLICY",
-      "title": "Payments, Banking & Financial Innovation",
-      "summary": "Public Federal Reserve information relevant to payments, banking infrastructure, financial innovation and digital assets.",
-      "url": "https://www.federalreserve.gov/newsevents.htm"
     }
   ]
 }

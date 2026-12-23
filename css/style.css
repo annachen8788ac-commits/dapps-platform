@@ -2450,3 +2450,39 @@ button{
 :where(a,button,input,textarea,select,[tabindex="0"]):focus-visible{outline:3px solid #1aa7ec;outline-offset:3px}
 main[tabindex="-1"]:focus{outline:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Inner page typography and orbital artwork */
+@media screen{
+body main>section:is(.page-hero,.verification-hero,.careers-hero,.wp-hero,.job-hero):first-child{
+  position:relative;isolation:isolate;min-height:0!important;height:auto!important;
+  color:white;background:linear-gradient(90deg,#030e21 4%,#05162cf5 32%,#031632a6 60%,transparent 86%),url("/assets/orbits.svg") right center/auto 115% no-repeat,radial-gradient(ellipse at 83% 55%,#0a438a,#031126 67%)!important;
+  padding:clamp(128px,11vw,164px) 0 clamp(54px,5vw,82px)!important;
+  border-bottom:1px solid #1e588b;
+}
+body main>section:is(.page-hero,.verification-hero,.careers-hero,.wp-hero,.job-hero):first-child::before,
+body main>section:first-child .careers-hero-overlay{display:none!important}
+body main>section:first-child .careers-hero-inner{padding-block:0}
+body main>section:is(.page-hero,.verification-hero,.careers-hero,.wp-hero,.job-hero):first-child h1{
+  font:600 clamp(36px,4.25vw,64px)/1.09 system-ui,sans-serif!important;letter-spacing:-.045em!important;
+  max-width:min(22ch,72%)!important;margin:16px 0 20px!important;color:#f4faff!important;
+  text-wrap:balance;overflow-wrap:anywhere;
+}
+body main>section:is(.page-hero,.verification-hero,.careers-hero,.wp-hero,.job-hero):first-child p{
+  color:#d1e3f8!important;max-width:min(62ch,65%)!important;font-size:clamp(16px,1.22vw,19px)!important;line-height:1.65!important;
+}
+body main>section:first-child :is(.breadcrumb,.careers-eyebrow,.wp-kicker,.eyebrow){color:#8beaff!important;letter-spacing:.11em;font:650 11px/1.6 system-ui;text-transform:uppercase}
+body main>section.market-page-hero:first-child{padding-block:115px 34px!important}
+body main>section.market-page-hero:first-child h1{font-size:clamp(34px,3.35vw,52px)!important}
+body main :is(.container.content,.verification-copy,.verification-card,.wp-body) p{line-height:1.75;overflow-wrap:anywhere}
+body main :is(.list-item,.verification-card,.foundation-card,.career-job-card){border-radius:12px}
+body .footer{background:#030e21;border-top:1px solid #19405d}
+@media(max-width:780px){
+  body main>section:is(.page-hero,.verification-hero,.careers-hero,.wp-hero,.job-hero):first-child{
+    padding:44px 0 45px!important;background:linear-gradient(90deg,#030e21fa,#05162cdd 63%,#0316329e),url("/assets/orbits.svg") 64% center/auto 108% no-repeat,#073971!important;
+  }
+  body main>section:is(.page-hero,.verification-hero,.careers-hero,.wp-hero,.job-hero):first-child :is(h1,p){max-width:100%!important}
+  body main>section:is(.page-hero,.verification-hero,.careers-hero,.wp-hero,.job-hero):first-child h1{font-size:clamp(31px,7vw,44px)!important}
+}
+}
+
+@media screen{body.security-page main>section.security-hero:first-child .container{padding-block:0!important}body main>.job-hero:first-child::after{display:none!important}}

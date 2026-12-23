@@ -8,7 +8,7 @@ if(menu&&nav){
   menu.setAttribute('aria-controls',nav.id);
   menu.setAttribute('aria-label','Navigation menu');
   const closeNav=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')};
-  matchMedia('(max-width:1199px)').addEventListener('change',closeNav);
+  matchMedia('(width < 768px)').addEventListener('change',closeNav);
   document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!nav.contains(e.target))closeNav()});
   menu.addEventListener('click',()=>{nav.classList.toggle('open');menu.setAttribute('aria-expanded',nav.classList.contains('open'));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus()}});}
 const normalizePath=value=>{const url=new URL(value,location.origin);return url.pathname.replace(/\/index\.html$/,'/').replace(/\/+$/,'/')||'/';};
@@ -23,3 +23,35 @@ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches
 (()=>{const selector='a[href^="mailto:careers@dappsplatformusa.com"]';if(!document.querySelector(selector))return;const style=document.createElement('style');style.textContent=`.career-mail-overlay{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:20px;background:rgba(3,20,49,.72);backdrop-filter:blur(8px)}.career-mail-dialog{width:min(520px,100%);background:#fff;border-radius:14px;padding:30px;box-shadow:0 24px 70px rgba(0,0,0,.28)}.career-mail-dialog h3{margin:0 0 10px;font-size:25px;color:#031431}.career-mail-dialog p{margin:0 0 22px;color:#66717f;line-height:1.65}.career-mail-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.career-mail-actions a,.career-mail-actions button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 16px;border-radius:7px;border:1px solid #dce2e9;background:#fff;color:#031431;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}.career-mail-actions a:first-child{background:#031431;color:#fff;border-color:#031431}.career-mail-close{margin-top:14px!important;width:100%;background:#f6f8fb!important}.career-mail-copy-note{min-height:20px;margin:12px 0 0!important;font-size:13px;color:#16815f!important}@media(max-width:560px){.career-mail-dialog{padding:24px 20px}.career-mail-actions{grid-template-columns:1fr}}`;document.head.appendChild(style);const parseMailto=href=>{const q=href.indexOf('?'),to=href.slice(7,q>-1?q:undefined),params=new URLSearchParams(q>-1?href.slice(q+1):'');return{to,subject:params.get('subject')||'',body:params.get('body')||''}};document.addEventListener('click',e=>{const link=e.target.closest(selector);if(!link)return;e.preventDefault();document.querySelector('.career-mail-overlay')?.remove();const data=parseMailto(link.getAttribute('href')),gmail=`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(data.to)}&su=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`,outlook=`https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(data.to)}&subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;const overlay=document.createElement('div');overlay.className='career-mail-overlay';overlay.innerHTML=`<div class="career-mail-dialog" role="dialog" aria-modal="true" aria-label="Choose email application"><h3>Send your application</h3><p>Choose your email service. Your application address, subject, and message will already be filled in.</p><div class="career-mail-actions"><a href="${link.getAttribute('href').replace(/"/g,'&quot;')}">Default Email App</a><a href="${gmail}" target="_blank" rel="noopener">Gmail</a><a href="${outlook}" target="_blank" rel="noopener">Outlook</a><button type="button" data-copy-career-email>Copy Email Address</button></div><p class="career-mail-copy-note" data-copy-note></p><button type="button" class="career-mail-close" data-close-career-mail>Cancel</button></div>`;document.body.appendChild(overlay);overlay.querySelector('[data-close-career-mail]').addEventListener('click',()=>overlay.remove());overlay.addEventListener('click',ev=>{if(ev.target===overlay)overlay.remove()});overlay.querySelector('[data-copy-career-email]').addEventListener('click',async()=>{const note=overlay.querySelector('[data-copy-note]');try{await navigator.clipboard.writeText(data.to);note.textContent='Email address copied.'}catch(_){note.textContent=data.to}});document.addEventListener('keydown',function esc(ev){if(ev.key==='Escape'){overlay.remove();document.removeEventListener('keydown',esc)}})});})();
 (()=>{if(page!=='/whitepaper/')return;const style=document.createElement('style');style.textContent=`.whitepaper-download-tools{position:fixed;right:22px;bottom:22px;z-index:9998;display:flex;gap:10px;align-items:center}.whitepaper-download-tools button{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:#031431;color:#fff;box-shadow:0 14px 36px rgba(3,20,49,.28);padding:13px 18px;font:700 11px/1 inherit;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.whitepaper-download-tools button:hover{background:#0b2a52}.whitepaper-download-note{max-width:260px;padding:10px 12px;border-radius:10px;background:#fff;color:#53657a;box-shadow:0 12px 30px rgba(3,20,49,.18);font-size:11px;line-height:1.4}@media(max-width:620px){.whitepaper-download-tools{right:12px;bottom:12px;left:12px}.whitepaper-download-tools button{width:100%}.whitepaper-download-note{display:none}}@media print{.site-header,.footer,.wp-toc,.wp-top,.whitepaper-download-tools{display:none!important}.wp-hero{padding:30px 0!important;background:#fff!important;color:#071d3c!important}.wp-hero p,.wp-meta span{color:#53657a!important}.wp-shell{display:block!important}.wp-body{max-width:none!important}.wp-body section{break-inside:avoid-page}.section{padding:18px 0!important}body{background:#fff!important}}`;document.head.appendChild(style);const tools=document.createElement('div');tools.className='whitepaper-download-tools';tools.innerHTML='<div class="whitepaper-download-note">Choose “Save as PDF” in the print dialog to download the whitepaper.</div><button type="button" aria-label="Download or save whitepaper as PDF">Download / Save PDF</button>';document.body.appendChild(tools);tools.querySelector('button').addEventListener('click',()=>window.print())})();
 (()=>{const nav=document.querySelector('.nav-links');if(!nav||nav.querySelector('a[href="/whitepaper/"]'))return;const link=document.createElement('a');link.href='/whitepaper/';link.textContent='WHITEPAPER';const careers=[...nav.querySelectorAll('a')].find(a=>/CAREERS/i.test(a.textContent));if(careers)nav.insertBefore(link,careers);else nav.appendChild(link);if(page==='/whitepaper/')link.classList.add('active');link.addEventListener('click',()=>{nav.classList.remove('open');const menu=document.querySelector('[data-menu]');if(menu)menu.setAttribute('aria-expanded','false')})})();
+
+;(()=>{
+  if(!nav||!menu)return;
+  const tablet=matchMedia('(768px <= width < 992px)');
+  const links=Array.from(nav.children);
+  const contact=nav.querySelector('a[href="/contact/"]');
+  if(!contact)return;
+  const group=document.createElement('div');
+  group.className='nav-more';
+  group.innerHTML='<button type="button" aria-expanded="false" aria-controls="nav-secondary">MORE <span aria-hidden="true">⌄</span></button><div class="nav-extra" id="nav-secondary" hidden></div>';
+  const [toggle,list]=group.children;
+  function expand(open){
+    toggle.setAttribute('aria-expanded',String(open));
+    list.hidden=!open;
+  }
+  function layout(){
+    expand(false);
+    if(!tablet.matches){nav.replaceChildren(...links);return}
+    nav.insertBefore(group,contact);
+    for(const link of links){
+      if(['/security/','/whitepaper/','/careers/','/news/'].includes(link.pathname))list.append(link);
+    }
+  }
+  toggle.addEventListener('click',()=>expand(list.hidden));
+  group.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){expand(false);toggle.focus()}
+  });
+  group.addEventListener('focusout',e=>{if(!group.contains(e.relatedTarget))expand(false)});
+  document.addEventListener('click',e=>{if(!toggle.contains(e.target))expand(false)});
+  tablet.addEventListener('change',layout);
+  layout();
+})();

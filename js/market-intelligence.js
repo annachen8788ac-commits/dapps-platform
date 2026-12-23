@@ -12,11 +12,13 @@ const pct=n=>Number.isFinite(+n)?`${+n>=0?'+':''}${(+n).toFixed(2)}%`:'—';
 const compact=n=>Number.isFinite(+n)?'$'+Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2}).format(+n):'—';
 const key=(b,q='USD')=>`${b}/${q}`;
 const sameSession=(token,p)=>token===S.session&&S.selected===p;
-async function j(url,tries=3){let err;for(let i=0;i<tries;i++){try{const r=await fetch(url,{cache:'no-store',headers:{Accept:'application/json'}});if(!r.ok)throw Error(r.status);return await r.json()}catch(e){err=e;if(i<tries-1)await sleep(300*(2**i))}}throw err}
+async function j(url,tries=3){let err;for(let i=0;i<tries;i++){const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),8000);try{const r=await fetch(url,{signal:abort.signal,cache:'no-store',headers:{Accept:'application/json'}});if(!r.ok)throw Error(r.status);return await r.json()}catch(e){err=e;if(i<tries-1)await sleep(300*(2**i))}finally{clearTimeout(timeout)}}throw err}
 function setText(sel,val){const e=$(sel);if(e)e.textContent=val}
 function status(state,text){const e=$('[data-market-status]');if(e){e.dataset.state=state;const t=$('.market-status-text',e);if(t)t.textContent=text}const h=$('[data-feed-health]');if(h)h.textContent=state==='live'?'Connected':text.replace(/ ·.*/,'')}
 let quoteAt=0,bookAt=0;
+let waitingForVenue=false;
 function health(){
+ if(waitingForVenue){status('reconnecting',navigator.onLine?'UNAVAILABLE':'OFFLINE');return}
  const now=Date.now(),offline=navigator.onLine===false;
  const label=t=>offline?'OFFLINE':!t?'WAITING':now-t>25000?'STALE':'UPDATED';
  const q=label(quoteAt),b=label(bookAt);
@@ -68,8 +70,46 @@ function alternate(p){return sourceOptions(p.base).find(x=>x.source!==p.source)|
 async function failover(token){if(token!==S.session||S.switching||!S.selected)return;resetHealth();S.switching=true;const current=S.selected,alt=alternate(current);if(alt){const newToken=stopLive();S.selected=alt;renderHead();renderProfile();venueLabel();status('reconnecting','SWITCHING MARKET FEED');try{await ticker(alt,newToken);if(sameSession(newToken,alt)){connectLive(newToken);S.switching=false;return}}catch(_){}}S.switching=false;const retryToken=S.session;setTimeout(()=>{if(retryToken===S.session)connectLive(retryToken)},Math.min(1000*2**S.retry++,15000))}
 async function selectAsset(symbol){const p=sourceOptions(symbol)[0];if(!p)return;const token=stopLive();S.selected=p;S.book={bids:[],asks:[]};S.trades=[];S.switching=false;const menu=$('[data-asset-menu]');if(menu)menu.classList.remove('open');renderHead();renderProfile();venueLabel();renderBook(token,p);setText('[data-trades]','');setText('[data-price]','—');setText('[data-change]','—');status('reconnecting','CONNECTING');await ticker(p,token).catch(()=>{});if(!sameSession(token,p))return;connectLive(token)}
 async function majorQuote(symbol){for(const p of sourceOptions(symbol)){try{if(p.source==='kraken'){const d=await j('https://api.kraken.com/0/public/Ticker?pair='+encodeURIComponent(p.rest),1),v=Object.values(d.result||{})[0],last=+v?.c?.[0],open=+v?.o;return{symbol,last,chg:open?(last-open)/open*100:0}}const[t,s]=await Promise.all([j(`https://api.exchange.coinbase.com/products/${encodeURIComponent(p.rest)}/ticker`,1),j(`https://api.exchange.coinbase.com/products/${encodeURIComponent(p.rest)}/stats`,1)]),last=+t.price,open=+s.open;return{symbol,last,chg:open?(last-open)/open*100:0}}catch(_){}}return null}
-async function tickerStrip(){const rows=(await Promise.all(majors.map(majorQuote))).filter(Boolean),e=$('[data-ticker-track]');if(!e||!rows.length)return;const html=rows.map(v=>`<span class="ticker-item"><b class="ticker-symbol">${v.symbol}</b><span class="ticker-price">${fmt(v.last)}</span><span class="${v.chg>=0?'market-positive':'market-negative'}">${pct(v.chg)}</span></span>`).join('');e.innerHTML=html+html}
-async function news(){const grid=$('[data-market-news]');if(!grid)return;try{const d=await j('/data/market-news.json?ts='+Date.now(),2),rows=(d.items||[]).slice(0,6);if(!rows.length)throw Error('empty');grid.innerHTML=rows.map(n=>`<a class="market-news-card" href="${n.url}" target="_blank" rel="noopener noreferrer"><div class="market-news-meta"><span>${n.source}</span><span>${n.date}</span></div><h3>${n.title}</h3><p>${n.summary}</p><span class="market-news-action">READ SOURCE ↗</span></a>`).join('')}catch(_){setTimeout(news,5000)}}
+async function tickerStrip(){const rows=(await Promise.all(majors.map(majorQuote))).filter(Boolean),e=$('[data-ticker-track]');if(!e)return;if(!rows.length){e.textContent='No current prices available';return}const html=rows.map(v=>`<span class="ticker-item"><b class="ticker-symbol">${v.symbol}</b><span class="ticker-price">${fmt(v.last)}</span><span class="${v.chg>=0?'market-positive':'market-negative'}">${pct(v.chg)}</span></span>`).join('');e.innerHTML=html+html}
+async function news(){
+ const grid=$('[data-market-news]');if(!grid)return;
+ try{
+  const d=await j('/data/market-news.json',2),cards=[];
+  for(const item of (d.items||[]).slice(0,6)){
+   let url;try{url=new URL(item.url)}catch{continue}
+   if(url.protocol!=='https:')continue;
+   const link=document.createElement('a');
+   link.className='market-news-card';link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
+   const add=(parent,tag,value,cls='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=value||'';parent.append(el);return el};
+   const meta=add(link,'div','','market-news-meta');
+   add(meta,'span',item.source);add(meta,'span',item.date);
+   add(link,'h3',item.title);add(link,'p',item.summary);add(link,'span','READ SOURCE ↗','market-news-action');
+   cards.push(link);
+  }
+  if(!cards.length)throw Error('No articles');
+  grid.replaceChildren(...cards);
+ }catch{
+  grid.textContent='News is unavailable. The source links below remain accessible.';
+  setTimeout(news,60000);
+ }
+}
 function bind(){const btn=$('[data-asset-selector]'),menu=$('[data-asset-menu]'),search=$('#asset-search');btn?.addEventListener('click',e=>{e.stopPropagation();menu?.classList.toggle('open');if(menu?.classList.contains('open'))search?.focus()});document.addEventListener('click',e=>{if(menu&&!menu.contains(e.target)&&!btn?.contains(e.target))menu.classList.remove('open')});search?.addEventListener('input',()=>renderAssets(search.value));$$('[data-period]').forEach(b=>b.onclick=()=>{$$('[data-period]').forEach(x=>x.classList.remove('active'));b.classList.add('active')});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!S.ws||S.ws.readyState>1))connectLive(S.session)});setInterval(()=>{if(!document.hidden&&S.lastLive&&Date.now()-S.lastLive>25000){try{S.ws?.close()}catch(_){}}},5000)}
-(async()=>{bind();try{await loadPairs();renderHead();renderProfile();const token=S.session;await Promise.allSettled([loadMeta(),tickerStrip(),ticker(S.selected,token),news()]);if(S.selected&&token===S.session)connectLive(token);S.tickerTimer=setInterval(tickerStrip,20000)}catch(_){status('reconnecting','RECONNECTING');setTimeout(()=>location.reload(),10000)}})();
+async function startFeed(){
+ try{await loadPairs();if(!S.selected)throw Error('Missing market')}
+ catch{
+  waitingForVenue=true;health();
+  setText('[data-market-updated]','Market feed unavailable. Retrying in 30 seconds.');
+  setText('[data-ticker-track]','No current prices available');
+  setText('[data-profile-copy]','Market details will appear once a data source responds.');
+  setTimeout(startFeed,30000);return;
+ }
+ waitingForVenue=false;
+ renderHead();renderProfile();
+ const token=S.session;
+ loadMeta();tickerStrip();
+ S.tickerTimer=setInterval(tickerStrip,20000);
+ try{await ticker(S.selected,token)}catch{}
+ if(token===S.session)connectLive(token);
+}
+bind();news();startFeed();
 })();

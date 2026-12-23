@@ -2444,3 +2444,9 @@ button{
   .nav-extra a:is(:hover,:focus-visible,.active){background:#123359;color:#91e5ff}
 }
 @media(width < 768px){.site-header .nav-links a[href="/contact/"]{margin-top:6px}}
+
+.skip-main{position:fixed;top:8px;left:8px;z-index:2147483647;background:#fff;color:#06285c;font-weight:700;border-radius:5px;padding:10px 16px;transform:translateY(-150%)}
+.skip-main:focus{transform:none}
+:where(a,button,input,textarea,select,[tabindex="0"]):focus-visible{outline:3px solid #1aa7ec;outline-offset:3px}
+main[tabindex="-1"]:focus{outline:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

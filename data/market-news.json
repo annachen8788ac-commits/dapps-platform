@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T08:09:19.222117Z",
+  "generated_at": "2026-12-25T15:47:03.317391Z",
   "editorial_standard": "Institutional, regulatory, infrastructure and security relevance; direct digital-asset relevance required; promotional and low-authority sources excluded.",
   "items": [
     {
@@ -8,13 +8,6 @@
       "title": "State of the Blockchain 2026 - CoinDesk",
       "summary": "Selected reporting relevant to institutional digital assets, market structure, regulation, tokenization, payments, infrastructure or security.",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB5U3BPMS03aGxMYTVQc21WbVhrV3I4UVVOblhRaDUzQjJob3pjQ1V4b2ljV1B4SC0wUjJma0hjYTBzc2Q3dHpjM2p1c1g4dDFyWVc5NTRIWk1kNWd0ZnlNNUZjSWdqVlE5ckFLZkJQYw?oc=5"
-    },
-    {
-      "source": "Fortune",
-      "date": "Dec 16",
-      "title": "Binance, 3iQ and Ethereum Institutional add momentum to Abu Dhabi’s digital finance ambitions - Fortune",
-      "summary": "Selected reporting relevant to institutional digital assets, market structure, regulation, tokenization, payments, infrastructure or security.",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQczl5UU44ZWwtMHRQNjUxQXRfN29sQno5VGlnSEZubjIzbWZFVjd5bVp4MnNZWlZSMzhJeUFPaFdXOVRhd1NUQmZfVVZRQzJKODcxVWxMY0NEV0Vva2pieHBRcVlKVUZfMVJXXzZRNnlLNThVRXZxajZXbjFKWjYzUzhfb3pnR0EwM3BpZHZ1elVBUEFRSDBHTlhIRk9Iem9MYnNYUUZlUEZQZEJBUnAwZGgwcUQycGtuQmkxZW1WSEY?oc=5"
     },
     {
       "source": "U.S. SEC",
@@ -43,6 +36,13 @@
       "title": "Cybersecurity Advisories",
       "summary": "Current U.S. cybersecurity advisories and defensive guidance relevant to technology and digital infrastructure.",
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories"
+    },
+    {
+      "source": "Federal Reserve",
+      "date": "POLICY",
+      "title": "Payments, Banking & Financial Innovation",
+      "summary": "Public Federal Reserve information relevant to payments, banking infrastructure, financial innovation and digital assets.",
+      "url": "https://www.federalreserve.gov/newsevents.htm"
     }
   ]
 }
